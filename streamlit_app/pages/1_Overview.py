@@ -23,8 +23,8 @@ st.markdown("""
 st.markdown('<p class="page-title">📊 Market Overview</p>', unsafe_allow_html=True)
 st.divider()
 
-df = pd.read_csv("../data/clean_jobs.csv")
-
+import os
+df = pd.read_csv(os.path.join(os.path.dirname(__file__), "../data/clean_jobs.csv"))
 plt.style.use('dark_background')
 
 col1, col2 = st.columns(2)

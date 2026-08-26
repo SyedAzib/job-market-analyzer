@@ -24,8 +24,9 @@ st.markdown('<p class="page-title">🗂️ Raw Job Data</p>', unsafe_allow_html=
 st.markdown('<p class="page-subtitle">Browse, filter and download the complete job dataset</p>', unsafe_allow_html=True)
 st.divider()
 
-df = pd.read_csv("../data/clean_jobs.csv")
 
+import os
+df = pd.read_csv(os.path.join(os.path.dirname(__file__), "../data/clean_jobs.csv"))
 # Filters row
 col1, col2, col3 = st.columns(3)
 
