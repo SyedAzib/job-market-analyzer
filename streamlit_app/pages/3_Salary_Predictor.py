@@ -54,7 +54,8 @@ st.markdown('<p class="page-title">💰 Salary Predictor</p>', unsafe_allow_html
 st.markdown('<p class="page-subtitle">Select your skills and experience level to predict your expected salary</p>', unsafe_allow_html=True)
 st.divider()
 
-model = jb.load("../models/salary_model.pkl")
+import os
+model = jb.load(os.path.join(os.path.dirname(__file__), "../models/salary_model.pkl"))
 
 # Two column layout
 left, right = st.columns([1.5, 1])
