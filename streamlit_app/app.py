@@ -57,8 +57,9 @@ st.markdown('<p class="header-subtitle">Real-time job market analysis powered by
 
 st.divider()
 
-# Load data
-df = pd.read_csv("../data/clean_jobs.csv")
+import os
+df = pd.read_csv(os.path.join(os.path.dirname(__file__), "../data/clean_jobs.csv"))
+
 all_tags = [tag for tags in df['tags'].dropna() for tag in ast.literal_eval(tags)]
 top_skill = Counter(all_tags).most_common(1)[0][0]
 
