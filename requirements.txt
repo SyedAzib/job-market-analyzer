@@ -5,4 +5,4 @@ scikit-learn
 joblib
 beautifulsoup4
 requests
-numpysss
+numpy
