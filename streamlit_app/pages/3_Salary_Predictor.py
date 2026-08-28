@@ -1,10 +1,8 @@
 import streamlit as st
 import pandas as pd
-import joblib as jb
 import numpy as np
 
 st.set_page_config(page_title="Salary Predictor", page_icon="💰", layout="wide")
-
 st.markdown("""
     <style>
     .block-container { padding-top: 2.5rem !important; }
@@ -54,9 +52,9 @@ st.markdown('<p class="page-title">💰 Salary Predictor</p>', unsafe_allow_html
 st.markdown('<p class="page-subtitle">Select your skills and experience level to predict your expected salary</p>', unsafe_allow_html=True)
 st.divider()
 
-import os
-model = jb.load(os.path.join(os.path.dirname(__file__), "../models/salary_model.pkl"))
-
+from config import MODEL_PATH
+import joblib as jb
+model = jb.load(MODEL_PATH)
 # Two column layout
 left, right = st.columns([1.5, 1])
 

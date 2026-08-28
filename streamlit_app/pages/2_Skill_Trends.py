@@ -30,8 +30,8 @@ st.markdown("<br>", unsafe_allow_html=True)
 st.markdown('<p class="page-title">📈 Skill Trends</p>', unsafe_allow_html=True)
 st.divider()
 
-import os
-df = pd.read_csv(os.path.join(os.path.dirname(__file__), "../data/clean_jobs.csv"))
+from config import DATA_PATH
+df = pd.read_csv(DATA_PATH)
 plt.style.use('dark_background')
 
 # Chart 1

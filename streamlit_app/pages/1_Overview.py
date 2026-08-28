@@ -22,9 +22,9 @@ st.markdown("""
 # Phir heading
 st.markdown('<p class="page-title">📊 Market Overview</p>', unsafe_allow_html=True)
 st.divider()
+from config import DATA_PATH
+df = pd.read_csv(DATA_PATH)
 
-import os
-df = pd.read_csv(os.path.join(os.path.dirname(__file__), "../data/clean_jobs.csv"))
 plt.style.use('dark_background')
 
 col1, col2 = st.columns(2)

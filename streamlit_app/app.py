@@ -56,9 +56,8 @@ st.markdown('<p class="header-title">💼 Job Market Intelligence Dashboard</p>'
 st.markdown('<p class="header-subtitle">Real-time job market analysis powered by Machine Learning</p>', unsafe_allow_html=True)
 
 st.divider()
-
-import os
-df = pd.read_csv(os.path.join(os.path.dirname(__file__), "../data/clean_jobs.csv"))
+from config import DATA_PATH
+df = pd.read_csv(DATA_PATH)
 
 all_tags = [tag for tags in df['tags'].dropna() for tag in ast.literal_eval(tags)]
 top_skill = Counter(all_tags).most_common(1)[0][0]
